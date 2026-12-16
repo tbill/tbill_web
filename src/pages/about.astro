@@ -1,10 +1,52 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+
+const links = profile.links.filter((l) => l.href);
 ---
 
-<BaseLayout title="About" description="About tbill.us">
+<BaseLayout title="About" description={`About ${profile.name}`}>
   <h1>About</h1>
-  <p class="muted">
-    Placeholder text: replace this page in <code>src/pages/about.astro</code>.
-  </p>
+  <p>{profile.intro}</p>
+
+  <h2>Background</h2>
+  <ul>{profile.background.map((item) => <li>{item}</li>)}</ul>
+
+  <h2>Platforms and technologies</h2>
+  <ul>{profile.platforms.map((item) => <li>{item}</li>)}</ul>
+
+  {
+    profile.certifications.length > 0 && (
+      <>
+        <h2>Certifications</h2>
+        <ul>{profile.certifications.map((item) => <li>{item}</li>)}</ul>
+      </>
+    )
+  }
+
+  {
+    links.length > 0 && (
+      <>
+        <h2>Elsewhere</h2>
+        <ul>
+          {links.map(({ label, href }) => (
+            <li>
+              <a href={href} rel="me noopener">{label}</a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  {
+    profile.contact.href && (
+      <>
+        <h2>Contact</h2>
+        <p>
+          <a href={profile.contact.href}>{profile.contact.label}</a>
+        </p>
+      </>
+    )
+  }
 </BaseLayout>
