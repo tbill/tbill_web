@@ -13,10 +13,9 @@ export const profile = {
   ],
 
   platforms: [
-    'Nokia 7750 SR (SR OS, classic CLI and MD-CLI)',
-    'Cisco 8800 (IOS XR7)',
+    'Nokia Service Routers',
+    'Cisco routers and switches',
     'BGP, IS-IS, OSPF, MPLS, segment routing, QoS',
-    'Python and containerlab for lab and automation work',
   ],
 
   certifications: ['Cisco Certified Internetwork Expert (CCIE) #9140'],
