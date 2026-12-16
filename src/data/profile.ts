@@ -28,5 +28,8 @@ export const profile = {
   ],
 
   // How visitors can reach you. Leave href empty to hide the Contact section.
-  contact: { label: '[Contact method]', href: '' },
+  contact: {
+    label: 'Send me a message on LinkedIn',
+    href: 'https://www.linkedin.com/in/bill-parenteau-a17b241/',
+  },
 };
