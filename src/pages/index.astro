@@ -1,11 +1,75 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
 ---
 
-<BaseLayout title="Home" description="Welcome to tbill.us">
-  <h1>Welcome to tbill.us</h1>
-  <p>This site is under construction. Check back soon.</p>
-  <p class="muted">
-    Placeholder text: replace this page in <code>src/pages/index.astro</code>.
-  </p>
+<BaseLayout title="Home" description={profile.tagline}>
+  <section class="hero">
+    <img
+      src="/images/hawk-logo.webp"
+      srcset="/images/hawk-logo.webp 480w, /images/hawk-logo@2x.webp 960w"
+      sizes="(max-width: 40rem) 70vw, 18rem"
+      width="480"
+      height="480"
+      alt="Illustrated hawk diving with talons out"
+    />
+    <div>
+      <h1>{profile.name}</h1>
+      <p class="tagline">{profile.tagline}</p>
+      <p>{profile.intro}</p>
+      <p class="actions">
+        <a class="button" href="/projects/">See my projects</a>
+        <a href="/about/">About me &rarr;</a>
+      </p>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 18rem 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+  .hero img {
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+  }
+  h1 {
+    margin: 0 0 0.25rem;
+  }
+  .tagline {
+    font-size: 1.15rem;
+    color: var(--muted);
+    margin-top: 0;
+  }
+  .actions {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .button {
+    background: var(--accent);
+    color: var(--bg);
+    padding: 0.5rem 1rem;
+    border-radius: 0.4rem;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  @media (max-width: 40rem) {
+    .hero {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .hero img {
+      max-width: 70vw;
+      margin: 0 auto;
+    }
+    .actions {
+      justify-content: center;
+    }
+  }
+</style>
