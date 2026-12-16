@@ -10,7 +10,6 @@ export const profile = {
 
   background: [
     '30 years in network engineering, focused on ISP and carrier backbones.',
-    'Cisco Certified Internetwork Expert (CCIE #9140).',
   ],
 
   platforms: [
