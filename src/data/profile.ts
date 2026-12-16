@@ -4,18 +4,17 @@
 
 export const profile = {
   name: 'Bill Parenteau',
-  tagline: 'Network engineer building and running carrier-scale IP/MPLS networks.',
+  tagline: 'Network engineer with 30 years of experience. CCIE #9140.',
   intro:
-    'I design, build and troubleshoot service provider networks: routing, MPLS, segment routing and the automation that keeps them healthy. This site collects my projects, tools and notes from the field.',
+    'I design, build and troubleshoot networks on Nokia and Cisco platforms. This site collects my projects, tools and notes from the field.',
 
   background: [
-    '30 years in network engineering, focused on ISP and carrier backbones.',
+    '30 years in network engineering.',
   ],
 
   platforms: [
     'Nokia Service Routers',
     'Cisco routers and switches',
-    'BGP, IS-IS, OSPF, MPLS, segment routing, QoS',
   ],
 
   certifications: ['Cisco Certified Internetwork Expert (CCIE) #9140'],
