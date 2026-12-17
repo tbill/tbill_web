@@ -1,0 +1,56 @@
+---
+import { formatDate, type Post } from '../data/posts';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ul class="posts">
+  {
+    posts.map((post) => (
+      <li>
+        <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+        {post.data.draft && <span class="draft">draft</span>}
+        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+        <p>{post.data.description}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .posts {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+  a {
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  time {
+    display: block;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  p {
+    margin: 0.25rem 0 0;
+  }
+  .draft {
+    margin-left: 0.5rem;
+    font-size: 0.75rem;
+    padding: 0 0.4rem;
+    border: 1px solid var(--muted);
+    border-radius: 0.3rem;
+    color: var(--muted);
+  }
+</style>

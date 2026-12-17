@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../data/posts';
+
+const posts = await getPosts();
+---
+
+<BaseLayout title="Blog" description="Notes, case studies and tips from the field on network engineering.">
+  <h1>Blog</h1>
+  <p class="muted">
+    Notes, case studies and tips from the field.{' '}
+    <a href="/rss.xml">Subscribe via RSS</a>.
+  </p>
+  {posts.length > 0 ? <PostList posts={posts} /> : <p>The first posts are on their way.</p>}
+</BaseLayout>

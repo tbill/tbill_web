@@ -1,6 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { profile } from '../data/profile';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../data/posts';
+
+const posts = await getPosts();
+const featured = posts.find((p) => p.data.featured);
+const latest = posts.filter((p) => p !== featured).slice(0, 3);
 ---
 
 <BaseLayout title="Home" description={profile.tagline}>
@@ -23,6 +29,30 @@ import { profile } from '../data/profile';
       </p>
     </div>
   </section>
+
+  {
+    featured && (
+      <section class="featured">
+        <p class="label">Start here</p>
+        <a class="title" href={`/blog/${featured.id}/`}>
+          {featured.data.title}
+        </a>
+        <p>{featured.data.description}</p>
+      </section>
+    )
+  }
+
+  {
+    latest.length > 0 && (
+      <section>
+        <h2>Latest writing</h2>
+        <PostList posts={latest} />
+        <p>
+          <a href="/blog/">All posts &rarr;</a> &middot; <a href="/rss.xml">Subscribe via RSS</a>
+        </p>
+      </section>
+    )
+  }
 </BaseLayout>
 
 <style>
@@ -39,6 +69,31 @@ import { profile } from '../data/profile';
   }
   h1 {
     margin: 0 0 0.25rem;
+  }
+  section + section {
+    margin-top: 3rem;
+  }
+  .featured {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 0.6rem;
+  }
+  .featured .label {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .featured .title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .featured p:last-child {
+    margin-bottom: 0;
   }
   .tagline {
     font-size: 1.15rem;

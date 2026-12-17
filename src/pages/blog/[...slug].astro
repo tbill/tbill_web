@@ -1,0 +1,84 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts, formatDate, type Post } from '../../data/posts';
+import { profile } from '../../data/profile';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, pubDate, updatedDate, tags } = post.data;
+---
+
+<BaseLayout title={title} description={description} type="article" published={pubDate}>
+  <article>
+    <header>
+      <h1>{title}</h1>
+      <p class="meta">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        {updatedDate && <> &middot; updated {formatDate(updatedDate)}</>}
+        {tags.length > 0 && <> &middot; {tags.join(', ')}</>}
+      </p>
+    </header>
+    <div class="content">
+      <Content />
+    </div>
+  </article>
+
+  <aside class="author">
+    <img src="/images/hawk-mark.webp" alt="" width="56" height="56" />
+    <div>
+      <p><strong>{profile.name}</strong>: {profile.tagline}</p>
+      <p>
+        Questions or a different take?{' '}
+        <a href={profile.contact.href} rel="noopener">Let's talk on LinkedIn</a>.
+        To get new posts,{' '}<a href="/rss.xml">subscribe via RSS</a>.
+      </p>
+    </div>
+  </aside>
+</BaseLayout>
+
+<style>
+  .meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: -0.5rem;
+  }
+  .content :global(pre) {
+    overflow-x: auto;
+    padding: 1rem;
+    border-radius: 0.4rem;
+    font-size: 0.85rem;
+  }
+  .content :global(img) {
+    max-width: 100%;
+    height: auto;
+  }
+  .author {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-top: 3rem;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.6rem;
+  }
+  .author img {
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .author p {
+    margin: 0 0 0.5rem;
+  }
+  .author p:last-child {
+    margin: 0;
+  }
+</style>
