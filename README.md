@@ -8,6 +8,7 @@ Source for **https://www.tbill.us**, built with [Astro](https://astro.build) and
 - The shared look (header, footer, styles) lives in `src/layouts/`, `src/components/` and `src/styles/`.
 - Files in `public/` are copied as-is. `public/CNAME` tells GitHub Pages the custom domain.
 - A notice bar on every page (`src/components/TbillNotice.astro`) points people looking for U.S. Treasury Bills to TreasuryDirect.gov, and `/tbills/`, `/t-bills/` and `/treasury/` redirect there.
+- Blog posts are Markdown files in `src/content/blog/`. Copy `_template.md` to a new name (the name becomes the address, e.g. `/blog/my-post/`), fill it in, and set `draft: false` to publish. `featured: true` puts a post in the "Start here" spot on the Home page. New posts appear in the RSS feed at `/rss.xml`.
 - Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it.
 
 ## Working on it locally
